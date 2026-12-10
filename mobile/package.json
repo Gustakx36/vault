@@ -1,0 +1,51 @@
+{
+  "name": "VaultTV",
+  "version": "4.9.0",
+  "private": true,
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "lint": "eslint .",
+    "start": "react-native start",
+    "dev": "react-native start",
+    "dev:phone": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 phone start",
+    "dev:tv": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 tv start",
+    "dev:phonefull": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 phone full",
+    "dev:tvfull": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 tv full",
+    "dev:device": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 device full",
+    "dev:resize": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 resize full",
+    "dev:resizehy320": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1 hy320 full",
+    "apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1",
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "react": "18.3.1",
+    "react-native": "0.75.4",
+    "react-native-qrcode-svg": "^6.3.21",
+    "react-native-svg": "^15.15.5",
+    "react-native-url-polyfill": "^4.0.0",
+    "react-native-video": "^6.19.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "@babel/preset-env": "^7.20.0",
+    "@babel/runtime": "^7.20.0",
+    "@react-native/babel-preset": "0.75.4",
+    "@react-native/eslint-config": "0.75.4",
+    "@react-native/metro-config": "0.75.4",
+    "@react-native/typescript-config": "0.75.4",
+    "@types/react": "^18.2.6",
+    "@types/react-test-renderer": "^18.0.0",
+    "babel-jest": "^29.6.3",
+    "eslint": "^8.19.0",
+    "jest": "^29.6.3",
+    "prettier": "2.8.8",
+    "react-test-renderer": "18.3.1",
+    "typescript": "5.0.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

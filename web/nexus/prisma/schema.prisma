@@ -1,0 +1,86 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int             @id @default(autoincrement())
+  username      String          @unique
+  passwordHash  String          @map("password_hash")
+  role          String          @default("user")
+  accessFolders Json?           @map("access_folders")
+  accessVideos  Json?           @map("access_videos")
+  prefs         Json?
+  createdAt     DateTime        @default(now()) @map("created_at")
+  watchProgress WatchProgress[]
+
+  @@map("users")
+}
+
+model WatchProgress {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @map("user_id")
+  itemKey     String   @map("item_key")
+  itemTitle   String   @map("item_title")
+  itemType    String   @map("item_type")
+  itemPoster  String?  @map("item_poster")
+  episodeUrl  String   @map("episode_url")
+  episodeName String   @map("episode_name")
+  position    Float    @default(0)
+  duration    Float    @default(0)
+  updatedAt   DateTime @default(now()) @map("updated_at")
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, episodeUrl])
+  @@index([userId, updatedAt(sort: Desc)])
+  @@map("watch_progress")
+}
+
+model LibraryItem {
+  id               Int       @id @default(autoincrement())
+  itemKey          String    @unique @map("item_key")
+  title            String
+  ptTitle          String?   @map("pt_title")
+  originalTitle    String?   @map("original_title")
+  useOriginalTitle Boolean   @default(false) @map("use_original_title")
+  type             String
+  streamType       String    @default("normal") @map("stream_type")
+  tmdbId           Int?      @map("tmdb_id")
+  poster           String?
+  backdrop         String?
+  overview         String?
+  rating           Float?
+  year             String?
+  genres           String?
+  tags             String?
+  episodeCount     Int       @default(0) @map("episode_count")
+  episodesJson     Json?     @map("episodes_json")
+  imageVersion     Int       @default(0) @map("image_version")
+  savedAt          DateTime  @default(now()) @map("saved_at")
+  episodes         Episode[]
+
+  @@index([type])
+  @@map("library_items")
+}
+
+model Episode {
+  id          Int         @id @default(autoincrement())
+  itemKey     String      @map("item_key")
+  episodeUrl  String      @unique @map("episode_url")
+  name        String
+  tmdbName    String?     @map("tmdb_name")
+  overview    String?
+  still       String?
+  season      String?
+  epIndex     Int         @default(0) @map("ep_index")
+  savedAt     DateTime    @default(now()) @map("saved_at")
+  libraryItem LibraryItem @relation(fields: [itemKey], references: [itemKey], onDelete: Cascade)
+
+  @@index([itemKey])
+  @@map("episodes")
+}

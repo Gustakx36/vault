@@ -1,0 +1,4 @@
+# CRT estático: o Vault.exe roda em qualquer Windows 10/11 sem instalar o "Visual C++
+# Redistributable" (dependência faltando é causa comum de "não abre" em PC dos outros).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

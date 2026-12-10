@@ -1,0 +1,69 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Auto-update: instalar o APK baixado (Android 8+ pede permissão por-app) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Compatível com Android TV (Leanback) e dispositivos sem touch -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+      android:name=".MainApplication"
+      android:label="@string/app_name"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher_round"
+      android:banner="@mipmap/ic_launcher"
+      android:allowBackup="false"
+      android:theme="@style/AppTheme"
+      android:usesCleartextTraffic="false"
+      android:supportsRtl="true">
+      <activity
+        android:name=".MainActivity"
+        android:label="@string/app_name"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+        android:launchMode="singleTask"
+        android:windowSoftInputMode="adjustResize"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent-filter>
+        <!-- Aprovação de login por QR: abre o app DIRETO ao escanear o QR da TV/web.
+             App Link verificado (autoVerify): o Android confere o
+             https://nexus.cutwise.site/.well-known/assetlinks.json (package com.vaulttv +
+             SHA-256 do debug.keystore) na instalação; verificado, o link abre o app sem
+             perguntar e, sem o app instalado, cai na página web normal. Se trocar a chave
+             de assinatura, atualizar o assetlinks.json junto, senão volta a abrir o navegador.
+             Só o nexus fica aqui: movie/proxymovie respondem 301 e não passam na verificação
+             (no Android ≤11 uma falha derrubaria o filtro inteiro). -->
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" android:host="nexus.cutwise.site" android:pathPrefix="/qr/" />
+        </intent-filter>
+        <!-- Hosts antigos (sem verificação: o Android só oferece o app no seletor) -->
+        <intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" android:host="movie.cutwise.site" android:pathPrefix="/qr/" />
+            <data android:scheme="https" android:host="proxymovie.cutwise.site" android:pathPrefix="/qr/" />
+        </intent-filter>
+      </activity>
+
+      <!-- Auto-update: expõe o APK baixado (cache/updates) para o PackageInstaller -->
+      <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="${applicationId}.fileprovider"
+        android:exported="false"
+        android:grantUriPermissions="true">
+        <meta-data
+          android:name="android.support.FILE_PROVIDER_PATHS"
+          android:resource="@xml/file_provider_paths" />
+      </provider>
+    </application>
+</manifest>

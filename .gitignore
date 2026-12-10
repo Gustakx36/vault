@@ -1,0 +1,47 @@
+# só o código dos apps vai para o git
+/*
+!/.gitignore
+!/web/
+!/desktop/
+!/mobile/
+
+# chaves e dados
+store.key
+secret.key
+*.keystore
+*.jks
+keystore.properties
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+
+# gerados
+node_modules/
+target/
+dist/
+build/
+.next/
+.gradle/
+.cxx/
+.kotlin/
+.dev/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+local.properties
+*.apk
+*.aab
+*.tar
+*.log
+*.tsbuildinfo
+
+# chave da loja escrita em código
+/mobile/src/constants/storeKey.ts
+/web/nexus/src/constants/appStoreKey.ts

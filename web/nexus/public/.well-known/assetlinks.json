@@ -1,0 +1,19 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "site.cutwise.movie.twa",
+    "sha256_cert_fingerprints": [
+      "5F:7C:D7:91:84:FE:46:24:E0:CF:4D:F8:25:A6:A1:9E:3B:57:1C:E4:F8:C7:C5:27:E2:34:76:20:A2:6C:98:4E"
+    ]
+  }
+}, {
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.vaulttv",
+    "sha256_cert_fingerprints": [
+      "FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B:83:32:66:75:91:03:3B:9C"
+    ]
+  }
+}]

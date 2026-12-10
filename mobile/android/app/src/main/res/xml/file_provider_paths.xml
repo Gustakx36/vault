@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto-update: o APK baixado fica em cache/updates e é servido ao instalador -->
+<paths>
+    <cache-path name="updates" path="updates/" />
+</paths>
